@@ -1,0 +1,405 @@
+/* Advanced Background Effects and Interactive Elements */
+
+/* Animated Background Grid */
+.background-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb, 0, 229, 176), 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb, 0, 229, 176), 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-move 20s linear infinite;
+  opacity: 0.35;
+}
+
+@keyframes grid-move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* Floating Geometric Shapes */
+.geometric-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  opacity: 0.1;
+  animation: float-shape 15s ease-in-out infinite;
+}
+
+.shape.triangle {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid var(--accent);
+}
+
+.shape.circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.shape.square {
+  width: 25px;
+  height: 25px;
+  background: var(--accent-secondary, var(--accent));
+  transform: rotate(45deg);
+}
+
+.shape.hexagon {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+@keyframes float-shape {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.08;
+  }
+  25% {
+    transform: translateY(-25px) rotate(90deg) scale(1.15);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translateY(-45px) rotate(180deg) scale(0.9);
+    opacity: 0.12;
+  }
+  75% {
+    transform: translateY(-20px) rotate(270deg) scale(1.08);
+    opacity: 0.18;
+  }
+}
+
+/* Interactive Mouse Trail */
+.mouse-trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.7;
+  transition: all 0.1s ease;
+}
+
+.mouse-trail.fade {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* Glowing Orbs */
+.glow-orbs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(22px);
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.55;
+  }
+}
+
+/* Animated Wave Background */
+.wave-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 110px;
+  background: linear-gradient(45deg, transparent 30%, rgba(var(--accent-rgb, 0, 229, 176), 0.1) 50%, rgba(var(--secondary-rgb, 124, 92, 255), 0.08) 65%, transparent 80%);
+  animation: wave-move 10s linear infinite;
+}
+
+.wave:nth-child(2) {
+  animation-delay: -2s;
+  opacity: 0.5;
+}
+
+.wave:nth-child(3) {
+  animation-delay: -4s;
+  opacity: 0.3;
+}
+
+@keyframes wave-move {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+/* Interactive Background Dots */
+.interactive-dots {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.interactive-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.interactive-dot:hover {
+  opacity: 1;
+  transform: scale(2);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Magnetic Effect for Cards */
+.magnetic-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+/* Animated Border */
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb, 0, 229, 176), 0.28), transparent);
+  transition: left 0.55s ease;
+}
+
+.animated-border:hover::before {
+  left: 100%;
+}
+
+/* Floating Action Button */
+.floating-action {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 58px;
+  height: 58px;
+  background: var(--gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(var(--accent-rgb, 0, 229, 176), 0.35);
+  transition: all 0.3s ease;
+  animation: float-action 3s ease-in-out infinite;
+}
+
+.floating-action:hover {
+  transform: scale(1.12);
+  box-shadow: 0 15px 40px rgba(var(--accent-rgb, 0, 229, 176), 0.55);
+}
+
+.floating-action i {
+  color: #061016;
+  font-size: 1.4rem;
+}
+
+@keyframes float-action {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Particle Explosion Effect */
+.particle-explosion {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.explosion-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(0) translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+/* Neon Glow Effect */
+.neon-glow {
+  text-shadow:
+    0 0 8px rgba(var(--accent-rgb, 0, 229, 176), 0.5),
+    0 0 18px rgba(var(--accent-rgb, 0, 229, 176), 0.35),
+    0 0 28px rgba(var(--secondary-rgb, 124, 92, 255), 0.25);
+  animation: neon-flicker 3s ease-in-out infinite alternate;
+}
+
+@keyframes neon-flicker {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(var(--accent-rgb, 0, 229, 176), 0.55),
+      0 0 18px rgba(var(--accent-rgb, 0, 229, 176), 0.35),
+      0 0 28px rgba(var(--secondary-rgb, 124, 92, 255), 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 4px rgba(var(--accent-rgb, 0, 229, 176), 0.35),
+      0 0 10px rgba(var(--accent-rgb, 0, 229, 176), 0.2),
+      0 0 18px rgba(var(--secondary-rgb, 124, 92, 255), 0.15);
+  }
+}
+
+/* Matrix Rain Effect */
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  pointer-events: none;
+  opacity: 0.08;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100px;
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  animation: matrix-fall 10s linear infinite;
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-100px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Interactive Cursor Effects */
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  transition: all 0.12s ease;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring.expand {
+  width: 76px;
+  height: 76px;
+  border-color: transparent;
+  background: radial-gradient(circle, rgba(var(--accent-rgb, 0, 229, 176), 0.14) 0%, transparent 70%);
+}
+
+/* Background Color Transitions */
+body {
+  transition: background 0.5s ease;
+}
+
+body.section-about {
+  background: linear-gradient(135deg, #070b12 0%, #0d1b24 50%, #070b12 100%);
+}
+
+body.section-experience {
+  background: linear-gradient(135deg, #070b12 0%, #10192b 50%, #070b12 100%);
+}
+
+body.section-projects {
+  background: linear-gradient(135deg, #070b12 0%, #0d2229 50%, #070b12 100%);
+}
+
+body.section-skills {
+  background: linear-gradient(135deg, #070b12 0%, #141932 50%, #070b12 100%);
+}
+
+body.section-education {
+  background: linear-gradient(135deg, #070b12 0%, #0e202c 50%, #070b12 100%);
+}
+
+body.section-contact {
+  background: linear-gradient(135deg, #070b12 0%, #1d1533 50%, #070b12 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-action {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .floating-action i {
+    font-size: 1.2rem;
+  }
+
+  .background-grid {
+    background-size: 30px 30px;
+  }
+}
